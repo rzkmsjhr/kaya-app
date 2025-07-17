@@ -26,6 +26,7 @@
 
 <svelte:head>
     <title>Kaya - Financial Plan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 </svelte:head>
 
@@ -35,7 +36,10 @@
             <h1 class="text-4xl font-bold text-gray-800 dark:text-gray-200">Kaya</h1>
             <label class="toggle-switch">
                 <input type="checkbox" bind:checked={$isDarkMode} />
-                <span class="slider"></span>
+                <span class="slider">
+                    <i class="fas fa-sun absolute left-1 top-1/2 -translate-y-1/2 text-yellow-400 text-sm" class:hidden={isDarkMode}></i>
+                    <i class="fas fa-moon absolute right-1 top-1/2 -translate-y-1/2 text-yellow-200 text-sm" class:hidden={!isDarkMode}></i>
+                </span>
             </label>
         </div>
 
@@ -181,7 +185,7 @@
 </div>
 
 <style>
-    /* Toggle Switch Styles (from previous iteration, ensure they are present) */
+    /* Toggle Switch Styles (Copied from dashboard/+layout.svelte) */
     .toggle-switch {
         position: relative;
         display: inline-block;
@@ -205,6 +209,10 @@
         background-color: #ccc;
         transition: 0.4s;
         border-radius: 34px;
+        display: flex; /* For icon positioning */
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px;
     }
 
     .slider:before {
@@ -217,6 +225,7 @@
         background-color: white;
         transition: 0.4s;
         border-radius: 50%;
+        z-index: 1; /* Ensure the thumb is above the icons */
     }
 
     input:checked + .slider {
@@ -225,5 +234,10 @@
 
     input:checked + .slider:before {
         transform: translateX(26px);
+    }
+
+    /* Icon positioning within the slider */
+    .slider i {
+        z-index: 0; /* Ensure icons are below the thumb */
     }
 </style>
