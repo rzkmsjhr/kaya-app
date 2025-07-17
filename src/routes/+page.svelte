@@ -1,256 +1,232 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+    import { isDarkMode } from '$lib/stores/themeStore';
 
-	let isDarkMode = false; // Default to light mode
+    let showRegisterForm = false;
 
-	// Reactive statement to update theme
-	$: {
-		if (typeof document !== 'undefined') {
-			const htmlElement = document.documentElement;
-			htmlElement.classList.remove('light', 'dark');
-			htmlElement.classList.add(isDarkMode ? 'dark' : 'light');
-			localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-		}
-	}
+    function handleShowRegister(event: Event) {
+        event.preventDefault();
+        showRegisterForm = true;
+    }
 
-	// Set initial theme from localStorage
-	onMount(() => {
-		const savedTheme = localStorage.getItem('theme');
-		if (savedTheme) {
-			isDarkMode = savedTheme === 'dark';
-		} else {
-			isDarkMode = false; // Ensure light mode default
-			localStorage.setItem('theme', 'light');
-		}
-	});
-
-	let showRegisterForm = false;
-
-	function handleShowRegister(event: Event) {
-		event.preventDefault();
-		showRegisterForm = true;
-	}
-
-	function handleShowLogin(event: Event) {
-		event.preventDefault();
-		showRegisterForm = false;
-	}
+    function handleShowLogin(event: Event) {
+        event.preventDefault();
+        showRegisterForm = false;
+    }
 </script>
 
 <svelte:head>
-	<title>Kaya - Financial Plan</title>
-	<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <title>Kaya - Financial Plan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 </svelte:head>
 
-<body class="min-h-screen flex items-center justify-center p-4 bg-white dark:bg-gray-800 transition-colors duration-300">
-	<div class="max-w-md w-full bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg transition-colors duration-300 dark:border dark:border-gray-700">
-		<div class="flex justify-between items-center mb-6">
-			<h1 class="text-4xl font-bold text-gray-800 dark:text-gray-200">Kaya</h1>
-			<label class="toggle-switch">
-				<input type="checkbox" id="darkModeToggle" bind:checked={isDarkMode} />
-				<span class="slider"></span>
-			</label>
-		</div>
+<div class="min-h-screen flex items-center justify-center p-4 bg-white dark:bg-gray-800 transition-colors duration-300">
+    <div class="max-w-md w-full bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg transition-colors duration-300 dark:border dark:border-gray-700">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-4xl font-bold text-gray-800 dark:text-gray-200">Kaya</h1>
+            <label class="toggle-switch">
+                <input type="checkbox" bind:checked={$isDarkMode} />
+                <span class="slider"></span>
+            </label>
+        </div>
 
-		<p class="text-gray-600 dark:text-gray-300 text-lg mb-8">Jadi kaya dengan Kaya.</p>
+        <p class="text-gray-600 dark:text-gray-300 text-lg mb-8">Jadi kaya dengan Kaya.</p>
 
-		<div id="auth-form-container">
-			{#if !showRegisterForm}
-				<form id="login-form" class="space-y-6">
-					<h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Login</h2>
-					<div>
-						<label for="login-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
-						<input
-							type="email"
-							id="login-email"
-							name="email"
-							required
-							class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
-						/>
-					</div>
-					<div>
-						<label for="login-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
-						<input
-							type="password"
-							id="login-password"
-							name="password"
-							required
-							class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
-						/>
-					</div>
-					<button
-						type="submit"
-						class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-400 dark:bg-orange-500 dark:hover:bg-orange-600 transition-colors duration-300"
-					>
-						Login
-					</button>
-					<div class="text-center">
-						<a
-							href="/forgot-password"
-							class="text-sm text-purple-600 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300"
-							>Forgot Password?</a
-						>
-					</div>
-				</form>
-			{:else}
-				<form id="register-form" class="space-y-6">
-					<h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Register</h2>
-					<div>
-						<label for="register-first-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">First Name</label>
-						<input
-							type="text"
-							id="register-first-name"
-							name="firstName"
-							required
-							class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
-						/>
-					</div>
-					<div>
-						<label for="register-last-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Last Name</label>
-						<input
-							type="text"
-							id="register-last-name"
-							name="lastName"
-							required
-							class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
-						/>
-					</div>
-					<div>
-						<label for="register-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
-						<input
-							type="email"
-							id="register-email"
-							name="email"
-							required
-							class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
-						/>
-					</div>
-					<div>
-						<label for="register-phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone Number (for WhatsApp)</label>
-						<input
-							type="tel"
-							id="register-phone"
-							name="phoneNumber"
-							required
-							class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
-						/>
-					</div>
-					<div>
-						<label for="register-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
-						<input
-							type="password"
-							id="register-password"
-							name="password"
-							required
-							class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
-						/>
-					</div>
-					<div>
-						<label for="register-confirm-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Confirm Password</label>
-						<input
-							type="password"
-							id="register-confirm-password"
-							name="confirmPassword"
-							required
-							class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
-						/>
-					</div>
-					<button
-						type="submit"
-						class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-400 dark:bg-orange-500 dark:hover:bg-orange-600 transition-colors duration-300"
-					>
-						Register
-					</button>
-				</form>
-			{/if}
+        <div id="auth-form-container">
+            {#if !showRegisterForm}
+                <form id="login-form" class="space-y-6">
+                    <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Login</h2>
+                    <div>
+                        <label for="login-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                        <input
+                            type="email"
+                            id="login-email"
+                            name="email"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
+                        />
+                    </div>
+                    <div>
+                        <label for="login-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                        <input
+                            type="password"
+                            id="login-password"
+                            name="password"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
+                        />
+                    </div>
+                    <button
+                        type="submit"
+                        class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-400 dark:bg-orange-500 dark:hover:bg-orange-600 transition-colors duration-300"
+                    >
+                        Login
+                    </button>
+                    <div class="text-center">
+                        <a
+                            href="/forgot-password"
+                            class="text-sm text-purple-600 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300"
+                            >Forgot Password?</a
+                        >
+                    </div>
+                </form>
+            {:else}
+                <form id="register-form" class="space-y-6">
+                    <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Register</h2>
+                    <div>
+                        <label for="register-first-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">First Name</label>
+                        <input
+                            type="text"
+                            id="register-first-name"
+                            name="firstName"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
+                        />
+                    </div>
+                    <div>
+                        <label for="register-last-name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Last Name</label>
+                        <input
+                            type="text"
+                            id="register-last-name"
+                            name="lastName"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
+                        />
+                    </div>
+                    <div>
+                        <label for="register-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
+                        <input
+                            type="email"
+                            id="register-email"
+                            name="email"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
+                        />
+                    </div>
+                    <div>
+                        <label for="register-phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone Number (for WhatsApp)</label>
+                        <input
+                            type="tel"
+                            id="register-phone"
+                            name="phoneNumber"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
+                        />
+                    </div>
+                    <div>
+                        <label for="register-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                        <input
+                            type="password"
+                            id="register-password"
+                            name="password"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
+                        />
+                    </div>
+                    <div>
+                        <label for="register-confirm-password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Confirm Password</label>
+                        <input
+                            type="password"
+                            id="register-confirm-password"
+                            name="confirmPassword"
+                            required
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-700 dark:text-white"
+                        />
+                    </div>
+                    <button
+                        type="submit"
+                        class="w-full py-2 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-orange-500 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-400 dark:bg-orange-500 dark:hover:bg-orange-600 transition-colors duration-300"
+                    >
+                        Register
+                    </button>
+                </form>
+            {/if}
 
-			<div class="mt-6 text-center">
-				{#if !showRegisterForm}
-					<p class="text-gray-600 dark:text-gray-300">
-						Don't have an account?
-						<button
-							id="show-register"
-							on:click={handleShowRegister}
-							class="text-purple-600 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300 font-medium fokus:outline-none"
-						>
-							Register
-						</button>
-					</p>
-				{:else}
-					<p class="text-gray-600 dark:text-gray-300">
-						Already have an account?
-						<button
-							id="show-login"
-							on:click={handleShowLogin}
-							class="text-purple-600 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300 font-medium focus:outline-none"
-						>
-							Login
-						</button>
-					</p>
-				{/if}
-			</div>
-		</div>
-	</div>
-</body>
+            <div class="mt-6 text-center">
+                {#if !showRegisterForm}
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Don't have an account?
+                        <button
+                            id="show-register"
+                            on:click={handleShowRegister}
+                            class="text-purple-600 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300 font-medium fokus:outline-none"
+                        >
+                            Register
+                        </button>
+                    </p>
+                {:else}
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Already have an account?
+                        <button
+                            id="show-login"
+                            on:click={handleShowLogin}
+                            class="text-purple-600 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300 font-medium focus:outline-none"
+                        >
+                            Login
+                        </button>
+                    </p>
+                {/if}
+            </div>
+        </div>
+    </div>
+</div>
 
 <style>
-	/* Custom colors for Tailwind */
-	:root {
-		--color-dark-bg: #1f2937; /* Tailwind gray-800 */
-	}
+    /* These styles apply to the elements within this component */
+    /* ... your existing styles ... */
+    /* Custom colors for Tailwind */
+    :root {
+        --color-dark-bg: #1f2937; /* Tailwind gray-800 */
+    }
 
-	/* Set Rubik font globally */
-	body {
-		font-family: 'Rubik', sans-serif;
-	}
+    /* Set Rubik font globally */
+    /* This body rule won't apply directly to the outer <body> tag from app.html,
+       but the themeStore is already handling the class for dark/light mode. */
+    body {
+        font-family: 'Rubik', sans-serif;
+    }
 
-	/* Custom styles for the toggle switch */
-	.toggle-switch {
-		position: relative;
-		display: inline-block;
-		width: 60px;
-		height: 34px;
-	}
+    .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 34px;
+    }
 
-	.toggle-switch input {
-		opacity: 0;
-		width: 0;
-		height: 0;
-	}
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
 
-	.slider {
-		position: absolute;
-		cursor: pointer;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		background-color: #ccc;
-		transition: 0.4s;
-		border-radius: 34px;
-	}
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: 0.4s;
+        border-radius: 34px;
+    }
 
-	.slider:before {
-		position: absolute;
-		content: '';
-		height: 26px;
-		width: 26px;
-		left: 4px;
-		bottom: 4px;
-		background-color: white;
-		transition: 0.4s;
-		border-radius: 50%;
-	}
+    .slider:before {
+        position: absolute;
+        content: '';
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+    }
 
-	input:checked + .slider {
-		background-color: #f97316; /* Tailwind orange-500 */
-	}
+    input:checked + .slider {
+        background-color: #4caf50;
+    }
 
-	input:focus + .slider {
-		box-shadow: 0 0 1px #f97316;
-	}
-
-	input:checked + .slider:before {
-		transform: translateX(26px);
-	}
+    input:checked + .slider:before {
+        transform: translateX(26px);
+    }
 </style>
