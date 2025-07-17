@@ -178,13 +178,6 @@
         --color-dark-bg: #1f2937; /* Tailwind gray-800 */
     }
 
-    /* Set Rubik font globally */
-    /* This body rule won't apply directly to the outer <body> tag from app.html,
-       but the themeStore is already handling the class for dark/light mode. */
-    body {
-        font-family: 'Rubik', sans-serif;
-    }
-
     .toggle-switch {
         position: relative;
         display: inline-block;
