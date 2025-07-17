@@ -1,5 +1,187 @@
-<script>
-    let { children } = $props();
-    import "../app.css";
-  </script>
-  {@render children()}
+<script lang="ts">
+  import "../app.css"; // Global styles for the entire application
+  import { isDarkMode } from '$lib/stores/themeStore'; // Still need dark mode store
+  import { goto } from '$app/navigation'; // For logout if logout button is here
+
+  // State for mobile sidebar visibility, managed here for all pages
+  let isSidebarOpen = false;
+
+  // Function to simulate logout (if button is in layout)
+  function handleLogout() {
+      // In a real app, you'd clear authentication tokens here
+      console.log('Logging out...');
+      goto('/'); // Navigate back to the login page
+  }
+</script>
+
+<svelte:head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</svelte:head>
+
+<div class="flex min-h-screen bg-white dark:bg-gray-800 transition-colors duration-300">
+
+  <button
+      class="fixed top-2 left-0 pt-2 pl-2 pr-2 pb-2 rounded-r-md text-gray-800 dark:text-gray-200 bg-gray-200 dark:bg-gray-700 md:hidden z-50 shadow-2xl
+             {isSidebarOpen ? 'hidden' : 'block'}"
+      on:click={() => isSidebarOpen = true}
+      aria-label="Open sidebar"
+  >
+      <i class="fas fa-chevron-right text-base"></i>
+  </button>
+
+  {#if isSidebarOpen}
+      <div
+          class="fixed inset-0 bg-black bg-opacity-50 z-30 md:hidden"
+          on:click={() => isSidebarOpen = false}
+      ></div>
+  {/if}
+
+  <aside
+      class="fixed inset-y-0 left-0 w-64 bg-gray-100 dark:bg-gray-900 p-6 flex flex-col justify-between z-40
+             transform transition-transform duration-300 ease-in-out
+             md:relative md:translate-x-0 md:flex-shrink-0
+             {isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}"
+  >
+      <div>
+          <div class="flex justify-between items-center mb-8">
+              <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200">Kaya</h2>
+              <button
+                  class="p-2 rounded-md text-gray-800 dark:text-gray-200 bg-gray-200 dark:bg-gray-800 md:hidden"
+                  on:click={() => isSidebarOpen = false}
+                  aria-label="Close sidebar"
+              >
+                  <i class="fas fa-times text-xl"></i>
+              </button>
+          </div>
+          <nav class="space-y-4">
+              <a href="/dashboard" class="block text-gray-700 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 font-medium text-lg transition-colors duration-200">
+                  <i class="fas fa-chart-line mr-3"></i> Dashboard
+              </a>
+              <a href="/dashboard/profile" class="block text-gray-700 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 font-medium text-lg transition-colors duration-200">
+                  <i class="fas fa-user-circle mr-3"></i> Profile
+              </a>
+              <a href="/dashboard/charts" class="block text-gray-700 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 font-medium text-lg transition-colors duration-200">
+                  <i class="fas fa-chart-pie mr-3"></i> Charts
+              </a>
+          </nav>
+      </div>
+
+      <div class="space-y-6">
+          <div class="flex items-center justify-between">
+              <span class="text-gray-700 dark:text-gray-300 font-medium">Dark Mode</span>
+              <label class="toggle-switch">
+                  <input type="checkbox" bind:checked={$isDarkMode} />
+                  <span class="slider"></span>
+              </label>
+          </div>
+          <button
+              class="w-full py-2 px-4 rounded-md text-lg font-medium text-white bg-red-500 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-400 transition-colors duration-300"
+              on:click={handleLogout}
+          >
+              <i class="fas fa-sign-out-alt mr-2"></i> Logout
+          </button>
+      </div>
+  </aside>
+
+  <main class="flex-1 p-4 sm:p-4 md:pt-8 md:pb-8 md:pr-8 md:pl-4">
+      <slot />
+  </main>
+</div>
+
+<style>
+  /* Global styles for the entire layout */
+  body {
+      font-family: 'Rubik', sans-serif;
+  }
+
+  /* Custom scrollbar for transaction list */
+  .scrollbar-thin {
+      scrollbar-width: thin; /* Firefox */
+  }
+
+  :root {
+      --scrollbar-thumb-light: rgba(156, 163, 175, 0.5); /* Tailwind gray-400 @ 50% opacity */
+      --scrollbar-track-light: transparent;
+  }
+
+  .dark {
+      --scrollbar-thumb-dark: rgba(75, 85, 99, 0.5); /* Tailwind gray-600 @ 50% opacity */
+      --scrollbar-track-dark: transparent;
+  }
+
+  .scrollbar-thin {
+      scrollbar-color: var(--scrollbar-thumb-light) var(--scrollbar-track-light);
+  }
+  .dark .scrollbar-thin {
+      scrollbar-color: var(--scrollbar-thumb-dark) var(--scrollbar-track-dark);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+      background: var(--scrollbar-track-light);
+      border-radius: 10px;
+  }
+  .dark .scrollbar-thin::-webkit-scrollbar-track {
+      background: var(--scrollbar-track-dark);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+      background-color: var(--scrollbar-thumb-light);
+      border-radius: 10px;
+  }
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+      background-color: var(--scrollbar-thumb-dark);
+      border-radius: 10px;
+  }
+
+  /* Toggle Switch Styles */
+  .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+  }
+
+  .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+  }
+
+  .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.4s;
+      border-radius: 34px;
+  }
+
+  .slider:before {
+      position: absolute;
+      content: '';
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+  }
+
+  input:checked + .slider {
+      background-color: #4caf50; /* Green for checked state */
+  }
+
+  input:checked + .slider:before {
+      transform: translateX(26px);
+  }
+</style>

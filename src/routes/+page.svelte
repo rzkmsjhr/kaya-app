@@ -1,8 +1,10 @@
 <script lang="ts">
     import { isDarkMode } from '$lib/stores/themeStore';
+    import { goto } from '$app/navigation'; // Import goto for navigation
 
     let showRegisterForm = false;
 
+    // Handlers for authentication forms
     function handleShowRegister(event: Event) {
         event.preventDefault();
         showRegisterForm = true;
@@ -11,6 +13,14 @@
     function handleShowLogin(event: Event) {
         event.preventDefault();
         showRegisterForm = false;
+    }
+
+    // Simulate login: navigate to dashboard on click
+    function simulateLogin(event: Event) {
+        event.preventDefault();
+        // In a real app, you'd handle actual authentication here
+        // If successful, navigate to the dashboard page
+        goto('/dashboard');
     }
 </script>
 
@@ -33,7 +43,7 @@
 
         <div id="auth-form-container">
             {#if !showRegisterForm}
-                <form id="login-form" class="space-y-6">
+                <form id="login-form" class="space-y-6" on:submit={simulateLogin}>
                     <h2 class="text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-4">Login</h2>
                     <div>
                         <label for="login-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
@@ -148,7 +158,7 @@
                         <button
                             id="show-register"
                             on:click={handleShowRegister}
-                            class="text-purple-600 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300 font-medium fokus:outline-none"
+                            class="text-purple-600 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300 font-medium focus:outline-none"
                         >
                             Register
                         </button>
@@ -171,13 +181,7 @@
 </div>
 
 <style>
-    /* These styles apply to the elements within this component */
-    /* ... your existing styles ... */
-    /* Custom colors for Tailwind */
-    :root {
-        --color-dark-bg: #1f2937; /* Tailwind gray-800 */
-    }
-
+    /* Toggle Switch Styles (from previous iteration, ensure they are present) */
     .toggle-switch {
         position: relative;
         display: inline-block;
@@ -216,7 +220,7 @@
     }
 
     input:checked + .slider {
-        background-color: #4caf50;
+        background-color: #4caf50; /* Green for checked state */
     }
 
     input:checked + .slider:before {
