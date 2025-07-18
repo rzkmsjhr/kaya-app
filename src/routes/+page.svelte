@@ -36,10 +36,8 @@
             <h1 class="text-4xl font-bold text-gray-800 dark:text-gray-200">Kaya</h1>
             <label class="toggle-switch">
                 <input type="checkbox" bind:checked={$isDarkMode} />
-                <span class="slider">
-                    <i class="fas fa-sun absolute left-1 top-1/2 -translate-y-1/2 text-yellow-400 text-sm" class:hidden={isDarkMode}></i>
-                    <i class="fas fa-moon absolute right-1 top-1/2 -translate-y-1/2 text-yellow-200 text-sm" class:hidden={!isDarkMode}></i>
-                </span>
+                <span class="slider"></span> <i class="fas fa-sun absolute left-2 top-1/2 -translate-y-1/2 text-yellow-500 text-sm z-10" class:hidden={isDarkMode}></i>
+                <i class="fas fa-moon absolute right-2 top-1/2 -translate-y-1/2 text-yellow-300 text-sm z-10" class:hidden={!isDarkMode}></i>
             </label>
         </div>
 
@@ -185,9 +183,9 @@
 </div>
 
 <style>
-    /* Toggle Switch Styles (Copied from dashboard/+layout.svelte) */
+    /* Toggle Switch Styles */
     .toggle-switch {
-        position: relative;
+        position: relative; /* Crucial: make label relative for absolute children */
         display: inline-block;
         width: 60px;
         height: 34px;
@@ -209,13 +207,10 @@
         background-color: #ccc;
         transition: 0.4s;
         border-radius: 34px;
-        display: flex; /* For icon positioning */
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 4px;
+        /* No flex/justify-content/padding here anymore, as icons are outside */
     }
 
-    .slider:before {
+    .slider:before { /* This is the thumb that slides */
         position: absolute;
         content: '';
         height: 26px;
@@ -225,7 +220,7 @@
         background-color: white;
         transition: 0.4s;
         border-radius: 50%;
-        z-index: 1; /* Ensure the thumb is above the icons */
+        z-index: 1; /* Thumb is z-index 1 */
     }
 
     input:checked + .slider {
@@ -234,10 +229,5 @@
 
     input:checked + .slider:before {
         transform: translateX(26px);
-    }
-
-    /* Icon positioning within the slider */
-    .slider i {
-        z-index: 0; /* Ensure icons are below the thumb */
     }
 </style>

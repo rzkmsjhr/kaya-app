@@ -43,9 +43,12 @@
     >
         <div>
             <div class="flex justify-between items-center mb-8">
-                <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200">Kaya</h2>
+                <div class="inline-flex items-center space-x-2">
+                    <img src="/kaya-icon.png" alt="My Dashboard Image" class="w-10 h-auto rounded-lg" />
+                    <h2 class="text-3xl font-bold text-gray-800 dark:text-gray-200">Kaya</h2>
+                </div>
                 <button
-                    class="p-2 rounded-md text-gray-800 dark:text-gray-200 bg-gray-200 dark:bg-gray-800 md:hidden"
+                    class="px-2 py-1 rounded-md text-gray-800 dark:text-gray-200 bg-gray-200 dark:bg-gray-800 md:hidden"
                     on:click={() => isSidebarOpen = false}
                     aria-label="Close sidebar"
                 >

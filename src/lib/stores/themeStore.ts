@@ -11,7 +11,7 @@ function getInitialTheme(): boolean {
             return savedTheme === 'dark';
         }
         // Fallback to system preference if no saved theme
-        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+        return false; // Default to light mode (isDarkMode = false)
     }
     return false; // Default to light for SSR or non-browser environments
 }
