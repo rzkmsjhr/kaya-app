@@ -33,7 +33,10 @@
 <div class="min-h-screen flex items-center justify-center p-4 bg-white dark:bg-gray-800 transition-colors duration-300">
     <div class="max-w-md w-full bg-white dark:bg-gray-900 p-8 rounded-xl shadow-lg transition-colors duration-300 dark:border dark:border-gray-700">
         <div class="flex justify-between items-center mb-6">
-            <h1 class="text-4xl font-bold text-gray-800 dark:text-gray-200">Kaya</h1>
+            <div class="inline-flex items-center space-x-2">
+                <img src="/kaya-icon.png" alt="My Dashboard Image" class="w-10 h-auto rounded-lg" />
+                <h1 class="text-4xl font-bold text-gray-800 dark:text-gray-200">Kaya</h1>
+            </div>
             <label class="toggle-switch">
                 <input type="checkbox" bind:checked={$isDarkMode} />
                 <span class="slider"></span> <i class="fas fa-sun absolute left-2 top-1/2 -translate-y-1/2 text-yellow-500 text-sm z-10" class:hidden={isDarkMode}></i>
