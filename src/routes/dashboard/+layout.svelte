@@ -63,6 +63,9 @@
                     <i class="fas fa-user-circle mr-3"></i> Profile
                 </a>
                 <a href="/dashboard/charts" class="block text-gray-700 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 font-medium text-lg transition-colors duration-200">
+                    <i class="fas fa-bullseye mr-3"></i> Goals
+                </a>
+                <a href="/dashboard/charts" class="block text-gray-700 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 font-medium text-lg transition-colors duration-200">
                     <i class="fas fa-chart-pie mr-3"></i> Charts
                 </a>
             </nav>

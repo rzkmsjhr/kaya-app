@@ -68,7 +68,7 @@
             <div class="flex justify-between items-center w-full">
                 <h1 class="text-3xl font-bold text-gray-800 dark:text-gray-200">Hi {userName}!</h1>
             </div>
-            <p class="text-orange-500 dark:text-orange-400 text-lg mt-1">"{randomGreeting}"</p>
+            <p class="text-orange-500 dark:text-orange-400 text-lg mt-1">{randomGreeting}</p>
         </div>
 
         <div class="flex justify-center bg-gray-100 dark:bg-gray-800 rounded-lg p-1 mb-6">
